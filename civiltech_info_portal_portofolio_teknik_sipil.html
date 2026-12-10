@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivilTech Info | Portal Informasi & Portofolio Teknik Sipil - Ahmad Danil Khoirul Anam</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        civil: {
+                            navy: '#003366',
+                            dark: '#002244',
+                            light: '#004c99',
+                            accent: '#f59e0b',
+                            accentHover: '#d97706',
+                            slate: '#f1f5f9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Blueprint Grid Pattern Background */
+        .blueprint-bg {
+            background-color: #003366;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+            background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+        }
+
+        .blueprint-light {
+            background-color: #f8fafc;
+            background-image: 
+                linear-gradient(rgba(0, 51, 102, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 51, 102, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #003366;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        /* Print styles for CV Modal */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #cv-printable, #cv-printable * {
+                visibility: visible;
+            }
+            #cv-printable {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Top Identity & Blueprint Status Bar -->
+    <div class="bg-[#002244] text-slate-200 text-xs py-2 px-4 border-b border-blue-900/60">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-3">
+                <span class="inline-flex items-center gap-1.5 font-mono text-amber-400 font-medium">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    FORMAT T1 BLUEPRINT
+                </span>
+                <span class="hidden sm:inline text-slate-400">|</span>
+                <span class="hidden sm:inline">Portal Edukasi & Rekayasa Teknik Sipil</span>
+            </div>
+            <div class="flex items-center space-x-4 font-mono text-[11px] sm:text-xs">
+                <span><i class="fa-solid fa-user-graduate text-amber-400 mr-1"></i> Ahmad Danil Khoirul Anam</span>
+                <span class="text-slate-400">|</span>
+                <span>NIM: <strong class="text-white">2511102443050</strong></span>
+                <span class="hidden md:inline text-slate-400">|</span>
+                <span class="hidden md:inline text-amber-300">Prodi Teknik Sipil</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Main Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-18 py-3">
+                <!-- Brand Logo -->
+                <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-[#003366] flex items-center justify-center text-white shadow-md group-hover:bg-amber-500 transition-colors duration-300 relative overflow-hidden">
+                        <!-- Custom Civil Engineering Bridge/Structure SVG Icon -->
+                        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 24H30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M7 24V7M25 24V7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M7 10C11 17 21 17 25 10" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M2 14C4 14 6 12.5 7 10M30 14C28 14 26 12.5 25 10" stroke="#F59E0B" stroke-width="2"/>
+                            <path d="M12 14.5V24M16 15.5V24M20 14.5V24" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xl font-extrabold tracking-tight text-[#003366]">CivilTech</span>
+                            <span class="text-xl font-extrabold tracking-tight text-amber-500">Info</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 font-medium tracking-wide uppercase">Civil Engineering Portal</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" id="desktop-nav">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-[#003366] text-white">
+                        <i class="fa-solid fa-house mr-1.5 text-xs"></i> Beranda
+                    </button>
+                    <button onclick="navigateTo('profil')" data-nav="profil" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-[#003366] hover:bg-slate-100 transition-all">
+                        <i class="fa-solid fa-id-card mr-1.5 text-xs"></i> Profil
+                    </button>
+                    <button onclick="navigateTo('portofolio')" data-nav="portofolio" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-[#003366] hover:bg-slate-100 transition-all">
+                        <i class="fa-solid fa-compass-drafting mr-1.5 text-xs"></i> Portofolio
+                    </button>
+                    <button onclick="navigateTo('artikel')" data-nav="artikel" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-[#003366] hover:bg-slate-100 transition-all">
+                        <i class="fa-solid fa-newspaper mr-1.5 text-xs"></i> Artikel & Blog
+                    </button>
+                    <button onclick="navigateTo('kontak')" data-nav="kontak" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-[#003366] hover:bg-slate-100 transition-all">
+                        <i class="fa-solid fa-envelope mr-1.5 text-xs"></i> Kontak
+                    </button>
+                </nav>
+
+                <!-- Action CTA & Mobile Toggle -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openNewPostModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
+                        <i class="fa-solid fa-pen-to-square"></i> Tulis Artikel
+                    </button>
+                    <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="md:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-semibold bg-[#003366] text-white flex items-center gap-3">
+                <i class="fa-solid fa-house w-4"></i> Beranda (Home)
+            </button>
+            <button onclick="navigateTo('profil'); toggleMobileMenu()" data-nav="profil" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-3">
+                <i class="fa-solid fa-id-card w-4"></i> Profil & Rekam Jejak
+            </button>
+            <button onclick="navigateTo('portofolio'); toggleMobileMenu()" data-nav="portofolio" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-3">
+                <i class="fa-solid fa-compass-drafting w-4"></i> Portofolio & Layanan
+            </button>
+            <button onclick="navigateTo('artikel'); toggleMobileMenu()" data-nav="artikel" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-3">
+                <i class="fa-solid fa-newspaper w-4"></i> Artikel / Informasi
+            </button>
+            <button onclick="navigateTo('kontak'); toggleMobileMenu()" data-nav="kontak" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-3">
+                <i class="fa-solid fa-envelope w-4"></i> Kontak & Lokasi
+            </button>
+            <div class="pt-2 border-t border-slate-100">
+                <button onclick="openNewPostModal(); toggleMobileMenu()" class="w-full py-2.5 rounded-lg bg-amber-500 text-white text-sm font-bold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-plus"></i> Tambah Postingan Baru
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- ========================================================= -->
+        <!-- PAGE 1: HOME (BERANDA)                                    -->
+        <!-- ========================================================= -->
+        <section id="page-home" class="page-section animate-fade-in">
+            <!-- Hero Banner -->
+            <div class="blueprint-bg text-white relative overflow-hidden">
+                <!-- Decorative Technical Lines -->
+                <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-10 pointer-events-none hidden lg:block">
+                    <svg class="w-full h-full" viewBox="0 0 600 500" fill="none">
+                        <circle cx="450" cy="150" r="180" stroke="white" stroke-width="1" stroke-dasharray="6 6"/>
+                        <circle cx="450" cy="150" r="120" stroke="#F59E0B" stroke-width="1.5"/>
+                        <path d="M100 450 L300 100 L500 450 Z" stroke="white" stroke-width="1.5"/>
+                        <line x1="50" y1="350" x2="580" y2="350" stroke="#F59E0B" stroke-width="1"/>
+                        <rect x="220" y="220" width="160" height="130" stroke="white" stroke-width="1"/>
+                    </svg>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
+                    <div class="grid lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-mono">
+                                <i class="fa-solid fa-helmet-safety"></i>
+                                <span>PORTAL INFORMASI & PORTOFOLIO REKAYASA SIPIL</span>
+                            </div>
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                                Membangun Infrastruktur Masa Depan dengan <span class="text-amber-400">Presisi Rekayasa</span>
+                            </h1>
+                            <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+                                Selamat datang di <strong>CivilTech Info</strong> — platform terintegrasi untuk referensi kuliah teknik sipil, analisis struktur bangunan, teknologi konstruksi modern, serta dokumentasi portofolio proyek karya <strong>Ahmad Danil Khoirul Anam</strong>.
+                            </p>
+                            <div class="flex flex-wrap gap-4 pt-2">
+                                <button onclick="navigateTo('portofolio')" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition-all flex items-center gap-2 cursor-pointer">
+                                    <i class="fa-solid fa-layer-group"></i> Eksplorasi Portofolio
+                                </button>
+                                <button onclick="navigateTo('artikel')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm backdrop-blur-sm transition-all flex items-center gap-2 cursor-pointer">
+                                    <i class="fa-solid fa-book-open"></i> Baca Artikel & Modul
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Technical Profile Card in Hero -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 shadow-2xl">
+                                <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-4">
+                                    <span class="font-mono text-xs text-amber-300">DOKUMEN IDENTITAS PENGELOLA</span>
+                                    <span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-mono border border-emerald-400/30">ACTIVE</span>
+                                </div>
+                                <div class="flex items-center gap-4 mb-5">
+                                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-[#003366] font-extrabold text-2xl shadow-inner shrink-0">
+                                        AD
+                                    </div>
+                                    <div>
+                                        <h2 class="text-lg font-bold text-white">Ahmad Danil Khoirul Anam</h2>
+                                        <p class="text-amber-300 font-mono text-sm">NIM: 2511102443050</p>
+                                        <p class="text-slate-300 text-xs mt-0.5">Program Studi Teknik Sipil</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-3 text-center bg-[#002244]/70 rounded-xl p-3.5 border border-white/10">
+                                    <div>
+                                        <div class="text-xl font-extrabold text-amber-400" id="stat-projects">4+</div>
+                                        <div class="text-[11px] text-slate-300">Studi Struktur</div>
+                                    </div>
+                                    <div class="border-x border-white/10">
+                                        <div class="text-xl font-extrabold text-white" id="stat-articles">6+</div>
+                                        <div class="text-[11px] text-slate-300">Artikel Edukasi</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-xl font-extrabold text-amber-400">6+</div>
+                                        <div class="text-[11px] text-slate-300">Software Sipil</div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-white/15 flex justify-between items-center text-xs text-slate-300">
+                                    <span>Fokus: Struktur, Geoteknik & CAD/BIM</span>
+                                    <button onclick="navigateTo('profil')" class="text-amber-400 hover:underline font-semibold cursor-pointer">
+                                        Profil Lengkap <i class="fa-solid fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bidang Keahlian / Fokus Utama -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div onclick="filterPortfolioAndGo('Analisis Struktur')" class="bg-white rounded-xl p-5 shadow-md border border-slate-200/80 hover:border-amber-400 hover:shadow-lg transition-all cursor-pointer group">
+                        <div class="w-11 h-11 rounded-lg bg-blue-50 text-[#003366] group-hover:bg-[#003366] group-hover:text-white flex items-center justify-center mb-3 transition-colors">
+                            <i class="fa-solid fa-building-columns text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 group-hover:text-[#003366]">Rekayasa Struktur</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Analisis pembebanan gempa, beton bertulang SNI 2847, dan desain rangka baja.</p>
+                    </div>
+                    <div onclick="filterArticleAndGo('Geoteknik')" class="bg-white rounded-xl p-5 shadow-md border border-slate-200/80 hover:border-amber-400 hover:shadow-lg transition-all cursor-pointer group">
+                        <div class="w-11 h-11 rounded-lg bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center mb-3 transition-colors">
+                            <i class="fa-solid fa-layer-group text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 group-hover:text-[#003366]">Geoteknik & Pondasi</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Mekanika tanah, daya dukung pondasi dangkal & tiang pancang, serta stabilitas lereng.</p>
+                    </div>
+                    <div onclick="filterPortfolioAndGo('Desain CAD/BIM')" class="bg-white rounded-xl p-5 shadow-md border border-slate-200/80 hover:border-amber-400 hover:shadow-lg transition-all cursor-pointer group">
+                        <div class="w-11 h-11 rounded-lg bg-blue-50 text-[#003366] group-hover:bg-[#003366] group-hover:text-white flex items-center justify-center mb-3 transition-colors">
+                            <i class="fa-solid fa-ruler-combined text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 group-hover:text-[#003366]">Desain CAD & BIM</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Detail Engineering Design (DED), pemodelan 3D SAP2000, ETABS, dan AutoCAD Civil 3D.</p>
+                    </div>
+                    <div onclick="filterArticleAndGo('Manajemen Konstruksi')" class="bg-white rounded-xl p-5 shadow-md border border-slate-200/80 hover:border-amber-400 hover:shadow-lg transition-all cursor-pointer group">
+                        <div class="w-11 h-11 rounded-lg bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center mb-3 transition-colors">
+                            <i class="fa-solid fa-helmet-safety text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 group-hover:text-[#003366]">Manajemen Proyek</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Penyusunan Rencana Anggaran Biaya (RAB), kurva-S, penjadwalan, dan K3 konstruksi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ringkasan Portofolio Unggulan -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="text-xs font-mono font-bold text-amber-600 uppercase tracking-wider">Karya & Analisis Teknis</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#003366] mt-1">Portofolio Pilihan</h2>
+                    </div>
+                    <button onclick="navigateTo('portofolio')" class="text-sm font-bold text-[#003366] hover:text-amber-600 flex items-center gap-1.5 self-start sm:self-auto cursor-pointer">
+                        Lihat Semua Proyek <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div id="home-portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- Rangkuman Artikel Terbaru -->
+            <div class="bg-slate-100/80 border-y border-slate-200 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                        <div>
+                            <span class="text-xs font-mono font-bold text-amber-600 uppercase tracking-wider">Edukasi & Jurnal Sipil</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#003366] mt-1">Artikel & Tutorial Terbaru</h2>
+                        </div>
+                        <button onclick="navigateTo('artikel')" class="text-sm font-bold text-[#003366] hover:text-amber-600 flex items-center gap-1.5 self-start sm:self-auto cursor-pointer">
+                            Jelajahi Semua Postingan <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div id="home-articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Rendered dynamically by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial Akademisi & Rekan Mahasiswa -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-mono font-bold text-amber-600 uppercase tracking-wider">Apresiasi & Kolaborasi</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#003366] mt-1">Tanggapan Pengguna Portal</h2>
+                    <p class="text-sm text-slate-600 mt-2">Ulasan dari mahasiswa teknik sipil dan rekan diskusi mengenai materi edukasi serta dokumentasi analisis struktur di CivilTech Info.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                        <i class="fa-solid fa-quote-right text-3xl text-slate-100 absolute top-5 right-5"></i>
+                        <div class="flex text-amber-400 text-xs mb-3 gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 italic leading-relaxed mb-4">
+                            "Tutorial pemodelan portal 2D dengan SAP2000 di CivilTech Info sangat sistematis dan mudah diikuti untuk mahasiswa semester awal yang sedang mengambil mata kuliah Analisis Struktur."
+                        </p>
+                        <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
+                            <div class="w-9 h-9 rounded-full bg-[#003366] text-white flex items-center justify-center font-bold text-xs">RF</div>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Rizky Fadillah, S.T.</div>
+                                <div class="text-xs text-slate-500">Asisten Laboratorium Struktur</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                        <i class="fa-solid fa-quote-right text-3xl text-slate-100 absolute top-5 right-5"></i>
+                        <div class="flex text-amber-400 text-xs mb-3 gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 italic leading-relaxed mb-4">
+                            "Penyajian portofolio gambar kerja DED dan ringkasan perhitungan daya dukung tanahnya sangat rapi. Sangat membantu sebagai referensi penyusunan laporan tugas besar."
+                        </p>
+                        <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
+                            <div class="w-9 h-9 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xs">NA</div>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Nadia Aulia Putri</div>
+                                <div class="text-xs text-slate-500">Mahasiswa Teknik Sipil</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                        <i class="fa-solid fa-quote-right text-3xl text-slate-100 absolute top-5 right-5"></i>
+                        <div class="flex text-amber-400 text-xs mb-3 gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 italic leading-relaxed mb-4">
+                            "Desain antarmuka CivilTech Info bersih dan profesional. Pengelompokan kategori dan tag memudahkan pencarian rumus maupun standar SNI terbaru."
+                        </p>
+                        <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
+                            <div class="w-9 h-9 rounded-full bg-[#003366] text-white flex items-center justify-center font-bold text-xs">BH</div>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Budi Hartono, M.T.</div>
+                                <div class="text-xs text-slate-500">Praktisi Konstruksi & Konsultan</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 2: PROFIL (TENTANG & REKAM JEJAK)                    -->
+        <!-- ========================================================= -->
+        <section id="page-profil" class="page-section hidden animate-fade-in">
+            <!-- Header Banner -->
+            <div class="blueprint-bg text-white py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-mono text-amber-400 uppercase tracking-widest">Halaman 02 // Profil & Rekam Jejak</span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Profil Pengelola & Visi Portal</h1>
+                    <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
+                        Mengenal lebih dekat latar belakang akademik, kompetensi teknis rekayasa sipil, serta tujuan pengembangan platform CivilTech Info.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Left Column: Biodata Card -->
+                    <div class="lg:col-span-4 space-y-6">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="h-28 bg-gradient-to-r from-[#003366] to-[#004c99] relative">
+                                <div class="absolute -bottom-12 left-6 w-24 h-24 rounded-2xl bg-white p-1.5 shadow-lg">
+                                    <div class="w-full h-full rounded-xl bg-slate-900 text-amber-400 flex flex-col items-center justify-center font-extrabold">
+                                        <i class="fa-solid fa-user-tie text-2xl mb-1"></i>
+                                        <span class="text-[10px] font-mono text-white">CIVIL ENG</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt-14 px-6 pb-6">
+                                <h2 class="text-xl font-extrabold text-slate-900">Ahmad Danil Khoirul Anam</h2>
+                                <p class="text-sm font-mono text-[#003366] font-semibold mt-0.5">NIM: 2511102443050</p>
+                                <span class="inline-block mt-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">
+                                    Program Studi Teknik Sipil
+                                </span>
+
+                                <div class="mt-6 space-y-3 text-sm border-t border-slate-100 pt-4">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Peran Portal</span>
+                                        <span class="font-semibold text-slate-800">Founder & Penulis Teknis</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Minat Keahlian</span>
+                                        <span class="font-semibold text-slate-800">Struktur, Geoteknik, BIM</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Standar Acuan</span>
+                                        <span class="font-mono text-xs font-semibold text-[#003366]">SNI 2847 / SNI 1726</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Status</span>
+                                        <span class="text-emerald-600 font-semibold flex items-center gap-1.5">
+                                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Mahasiswa Aktif
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 pt-4 border-t border-slate-100">
+                                    <button onclick="openCVModal()" class="w-full py-3 px-4 rounded-xl bg-[#003366] hover:bg-[#002244] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-file-pdf text-amber-400"></i> Lihat & Unduh CV Lengkap
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Software Mastery Card -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                            <h3 class="font-bold text-slate-900 flex items-center gap-2 mb-4">
+                                <i class="fa-solid fa-laptop-code text-amber-500"></i> Penguasaan Software Teknik
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span>AutoCAD 2D/3D & Civil 3D</span>
+                                        <span class="font-mono text-[#003366]">90%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-2">
+                                        <div class="bg-[#003366] h-2 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span>SAP2000 & ETABS (Analisis Struktur)</span>
+                                        <span class="font-mono text-[#003366]">85%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-2">
+                                        <div class="bg-amber-500 h-2 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span>Microsoft Excel Engineering (RAB & Struktur)</span>
+                                        <span class="font-mono text-[#003366]">92%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-2">
+                                        <div class="bg-[#003366] h-2 rounded-full" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span>Microsoft Project & Manajemen Konstruksi</span>
+                                        <span class="font-mono text-[#003366]">80%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-2">
+                                        <div class="bg-amber-500 h-2 rounded-full" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Biography, Vision/Mission & Academic Track -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <!-- Biografi & Tujuan Portal -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                            <span class="text-xs font-mono font-bold text-amber-600 uppercase">Tentang CivilTech Info</span>
+                            <h3 class="text-2xl font-extrabold text-[#003366] mt-1 mb-4">Biografi & Latar Belakang Pengembangan</h3>
+                            <div class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                                <p>
+                                    Saya <strong>Ahmad Danil Khoirul Anam</strong> (NIM: <span class="font-mono font-semibold text-slate-800">2511102443050</span>), mahasiswa Program Studi <strong>Teknik Sipil</strong> yang memiliki ketertarikan mendalam pada bidang rekayasa struktur bangunan tahan gempa, geoteknik, serta digitalisasi konstruksi berbasis CAD/BIM.
+                                </p>
+                                <p>
+                                    <strong>CivilTech Info</strong> dirancang berdasarkan dokumen rancangan <em>Format T1 Blueprint Website</em> sebagai wadah dokumentasi akademik sekaligus portal berbagi pengetahuan teknik sipil. Melalui platform ini, setiap hasil praktikum, studi kasus perhitungan struktur, hingga rangkuman standar SNI disusun secara sistematis agar mudah dipelajari oleh sesama mahasiswa maupun praktisi.
+                                </p>
+                            </div>
+
+                            <!-- Visi & Misi Grid -->
+                            <div class="grid sm:grid-cols-2 gap-5 mt-8 pt-6 border-t border-slate-100">
+                                <div class="bg-blue-50/70 rounded-xl p-5 border border-blue-100">
+                                    <div class="w-10 h-10 rounded-lg bg-[#003366] text-white flex items-center justify-center mb-3">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </div>
+                                    <h4 class="font-bold text-[#003366] text-base mb-2">Visi Portal</h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        Menjadi platform referensi digital teknik sipil yang informatif, akurat, dan aplikatif dalam menjembatani teori perkuliahan dengan praktik rekayasa konstruksi modern.
+                                    </p>
+                                </div>
+                                <div class="bg-amber-50/70 rounded-xl p-5 border border-amber-100">
+                                    <div class="w-10 h-10 rounded-lg bg-amber-500 text-white flex items-center justify-center mb-3">
+                                        <i class="fa-solid fa-bullseye"></i>
+                                    </div>
+                                    <h4 class="font-bold text-slate-900 text-base mb-2">Misi Utama</h4>
+                                    <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                                        <li>Menyajikan artikel edukasi teknik sipil berbasis standar SNI.</li>
+                                        <li>Mendokumentasikan portofolio analisis struktur & desain CAD.</li>
+                                        <li>Membangun ruang diskusi interaktif antar mahasiswa sipil.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Riwayat Pendidikan & Kompetensi -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                            <h3 class="text-xl font-extrabold text-[#003366] mb-6 flex items-center gap-2">
+                                <i class="fa-solid fa-graduation-cap text-amber-500"></i> Pendidikan & Pengalaman Rekayasa
+                            </h3>
+                            <div class="relative border-l-2 border-[#003366]/20 ml-3 space-y-6">
+                                <div class="relative pl-6">
+                                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-amber-500 border-4 border-white shadow"></span>
+                                    <span class="text-xs font-mono font-semibold text-amber-600">2025 - Sekarang</span>
+                                    <h4 class="font-bold text-slate-900 text-base">S1 Program Studi Teknik Sipil</h4>
+                                    <p class="text-xs font-mono text-slate-500 mb-1">NIM: 2511102443050</p>
+                                    <p class="text-sm text-slate-600">Fokus studi pada Mekanika Rekayasa, Struktur Beton Bertulang, Mekanika Tanah, Hidrologi, dan Manajemen Konstruksi.</p>
+                                </div>
+                                <div class="relative pl-6">
+                                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-[#003366] border-4 border-white shadow"></span>
+                                    <span class="text-xs font-mono font-semibold text-[#003366]">Praktikum & Laboratorium</span>
+                                    <h4 class="font-bold text-slate-900 text-base">Pengujian Bahan Bangunan & Mekanika Tanah</h4>
+                                    <p class="text-sm text-slate-600 mt-1">Melaksanakan uji kuat tekan beton silinder, analisis saringan agregat, uji sondir (CPT), dan pemodelan struktur portal menggunakan SAP2000.</p>
+                                </div>
+                                <div class="relative pl-6">
+                                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-[#003366] border-4 border-white shadow"></span>
+                                    <span class="text-xs font-mono font-semibold text-[#003366]">Proyek Akademik Digital</span>
+                                    <h4 class="font-bold text-slate-900 text-base">Perancangan Portal CivilTech Info (Format T1)</h4>
+                                    <p class="text-sm text-slate-600 mt-1">Merancang arsitektur informasi, sistem manajemen konten artikel teknik, dan galeri studi kasus rekayasa sipil.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 3: PORTOFOLIO (LAYANAN & KARYA REKAYASA SIPIL)       -->
+        <!-- ========================================================= -->
+        <section id="page-portofolio" class="page-section hidden animate-fade-in">
+            <div class="blueprint-bg text-white py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-mono text-amber-400 uppercase tracking-widest">Halaman 03 // Portofolio & Layanan Teknis</span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Portofolio Analisis & Desain Sipil</h1>
+                    <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
+                        Dokumentasi proyek perencanaan struktur, desain CAD/BIM, analisis geoteknik, dan estimasi biaya konstruksi. Klik kartu proyek untuk melihat detail blueprint dan hasil kalkulasi.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-slate-200">
+                    <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                        <button onclick="filterPortfolio('Semua')" data-pcat="Semua" class="pfilter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#003366] text-white transition-all cursor-pointer">
+                            Semua Proyek
+                        </button>
+                        <button onclick="filterPortfolio('Analisis Struktur')" data-pcat="Analisis Struktur" class="pfilter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-[#003366] transition-all cursor-pointer">
+                            Analisis Struktur
+                        </button>
+                        <button onclick="filterPortfolio('Desain CAD/BIM')" data-pcat="Desain CAD/BIM" class="pfilter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-[#003366] transition-all cursor-pointer">
+                            Desain CAD/BIM
+                        </button>
+                        <button onclick="filterPortfolio('Infrastruktur & Geoteknik')" data-pcat="Infrastruktur & Geoteknik" class="pfilter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-[#003366] transition-all cursor-pointer">
+                            Infrastruktur & Geoteknik
+                        </button>
+                    </div>
+                    <span class="text-xs font-mono text-slate-500" id="portfolio-count-label">Menampilkan 4 proyek</span>
+                </div>
+
+                <!-- Portfolio Grid -->
+                <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 4: ARTIKEL / BLOG (DAFTAR POST, KATEGORI & TAG)      -->
+        <!-- ========================================================= -->
+        <section id="page-artikel" class="page-section hidden animate-fade-in">
+            <div class="blueprint-bg text-white py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <span class="text-xs font-mono text-amber-400 uppercase tracking-widest">Halaman 04 // Jurnal & Edukasi Teknik Sipil</span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Artikel, Tutorial & Informasi Sipil</h1>
+                        <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
+                            Kumpulan tulisan edukatif seputar analisis struktur, geoteknik, manajemen proyek, dan tutorial software teknik sipil.
+                        </p>
+                    </div>
+                    <button onclick="openNewPostModal()" class="self-start md:self-auto px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm shadow-lg transition-all flex items-center gap-2 cursor-pointer shrink-0">
+                        <i class="fa-solid fa-plus-circle"></i> Buat Postingan Baru
+                    </button>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Active Filter Banner (Hidden by default) -->
+                <div id="active-filter-bar" class="hidden mb-6 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 text-sm text-amber-900">
+                        <i class="fa-solid fa-filter text-amber-600"></i>
+                        <span>Filter aktif: <strong id="active-filter-text">Semua</strong></span>
+                    </div>
+                    <button onclick="resetArticleFilters()" class="text-xs font-bold text-[#003366] hover:underline flex items-center gap-1 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Semua Filter
+                    </button>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Main Blog Posts List (8 Cols) -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-bold text-slate-900" id="blog-list-heading">Daftar Postingan Terbaru</h2>
+                            <span class="text-xs font-mono text-slate-500" id="article-count-label">6 Artikel ditemukan</span>
+                        </div>
+
+                        <div id="articles-list-container" class="space-y-6">
+                            <!-- Articles rendered dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Blog Sidebar: Search, Categories, Popular Tags, Author Box (4 Cols) -->
+                    <aside class="lg:col-span-4 space-y-6">
+                        <!-- Search Widget -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                            <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass text-amber-500"></i> Pencarian Artikel
+                            </h3>
+                            <div class="relative">
+                                <input type="text" id="article-search-input" onkeyup="handleArticleSearch()" placeholder="Cari judul, materi, SNI, SAP2000..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#003366] focus:ring-2 focus:ring-[#003366]/10">
+                                <i class="fa-solid fa-search text-slate-400 absolute left-3.5 top-3.5 text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Categories Widget -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                            <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-folder-open text-amber-500"></i> Kategori Materi
+                            </h3>
+                            <ul id="sidebar-categories" class="space-y-1.5">
+                                <!-- Rendered dynamically by JS -->
+                            </ul>
+                        </div>
+
+                        <!-- Tags Cloud Widget -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                            <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-tags text-amber-500"></i> Tag Populer
+                            </h3>
+                            <div id="sidebar-tags" class="flex flex-wrap gap-2">
+                                <!-- Rendered dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Author Mini Profile Widget -->
+                        <div class="bg-[#003366] text-white rounded-2xl p-6 shadow-md">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-12 h-12 rounded-xl bg-amber-500 text-[#003366] font-extrabold flex items-center justify-center text-lg">
+                                    AD
+                                </div>
+                                <div>
+                                    <div class="font-bold text-sm">Ahmad Danil Khoirul Anam</div>
+                                    <div class="text-xs font-mono text-amber-300">NIM: 2511102443050</div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-200 leading-relaxed mb-4">
+                                Mahasiswa Teknik Sipil yang aktif menulis catatan kuliah, tutorial perhitungan struktur, dan dokumentasi proyek rekayasa sipil.
+                            </p>
+                            <button onclick="navigateTo('profil')" class="w-full py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white border border-white/20 transition-all cursor-pointer">
+                                Lihat Profil Penulis
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 5: KONTAK (FORMULIR, GOOGLE MAPS & MEDIA SOSIAL)     -->
+        <!-- ========================================================= -->
+        <section id="page-kontak" class="page-section hidden animate-fade-in">
+            <div class="blueprint-bg text-white py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-mono text-amber-400 uppercase tracking-widest">Halaman 05 // Komunikasi & Lokasi</span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Hubungi & Diskusi Teknik Sipil</h1>
+                    <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
+                        Punya pertanyaan seputar materi kuliah teknik sipil, diskusi analisis struktur, atau kolaborasi proyek? Silakan kirim pesan melalui formulir atau WhatsApp.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Contact Form (7 Cols) -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                            <h2 class="text-xl font-extrabold text-[#003366] mb-1">Kirim Pesan Langsung</h2>
+                            <p class="text-xs text-slate-500 mb-6">Pesan Anda akan diteruskan ke email pengelola (Ahmad Danil Khoirul Anam).</p>
+
+                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Nama Lengkap *</label>
+                                        <input type="text" id="contact-name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#003366]">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Alamat Email *</label>
+                                        <input type="email" id="contact-email" required placeholder="nama@email.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#003366]">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Topik Diskusi</label>
+                                    <select id="contact-subject" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#003366]">
+                                        <option value="Diskusi Materi Kuliah Teknik Sipil">Diskusi Materi Kuliah Teknik Sipil</option>
+                                        <option value="Konsultasi Analisis Struktur / SAP2000">Konsultasi Analisis Struktur / SAP2000</option>
+                                        <option value="Permintaan File Portofolio / Gambar CAD">Permintaan File Portofolio / Gambar CAD</option>
+                                        <option value="Saran & Kolaborasi Konten CivilTech">Saran & Kolaborasi Konten CivilTech</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Isi Pesan *</label>
+                                    <textarea id="contact-message" rows="4" required placeholder="Tuliskan detail pertanyaan atau pesan Anda..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#003366]"></textarea>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-3 pt-2">
+                                    <button type="submit" class="px-6 py-3 rounded-xl bg-[#003366] hover:bg-[#002244] text-white font-bold text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-paper-plane"></i> Kirim Pesan Sekarang
+                                    </button>
+                                    <button type="button" onclick="sendWhatsAppDirect()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-brands fa-whatsapp text-base"></i> Chat via WhatsApp
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Contact Success Box -->
+                            <div id="contact-feedback" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5"></i>
+                                <div>
+                                    <div class="font-bold">Pesan Berhasil Diproses!</div>
+                                    <p class="text-xs mt-1" id="contact-feedback-detail"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info, Social Links & Google Maps (5 Cols) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+                            <h3 class="font-extrabold text-[#003366] text-lg">Informasi Pengelola</h3>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-blue-50 text-[#003366] flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-user-graduate"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-900">Ahmad Danil Khoirul Anam</div>
+                                        <div class="text-xs font-mono text-slate-500">NIM: 2511102443050 — Program Studi Teknik Sipil</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-900">Lokasi Kampus / Studio</div>
+                                        <div class="text-xs text-slate-600">Fakultas Sains & Teknologi — Program Studi Teknik Sipil, Samarinda, Kalimantan Timur</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-blue-50 text-[#003366] flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-900">Email Akademik & Portal</div>
+                                        <div class="text-xs font-mono text-slate-600">ahmad.danil.sipil@civiltech-info.id</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Social Media Links -->
+                            <div class="pt-4 border-t border-slate-100">
+                                <div class="text-xs font-bold text-slate-500 uppercase mb-3">Tautan Media Sosial & Repositori</div>
+                                <div class="flex gap-3">
+                                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-[#0077b5] hover:text-white text-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                                        <i class="fa-brands fa-linkedin text-sm"></i> LinkedIn
+                                    </a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-pink-600 hover:text-white text-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                                        <i class="fa-brands fa-instagram text-sm"></i> Instagram
+                                    </a>
+                                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                                        <i class="fa-brands fa-github text-sm"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Google Maps Embed -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                                <span class="text-xs font-bold text-[#003366] flex items-center gap-1.5">
+                                    <i class="fa-solid fa-map-location-dot text-amber-500"></i> Peta Lokasi Kampus (Samarinda)
+                                </span>
+                                <span class="text-[10px] font-mono text-slate-400">GOOGLE MAPS API</span>
+                            </div>
+                            <div class="w-full h-56 bg-slate-200">
+                                <iframe 
+                                    title="Peta Lokasi Kampus Teknik Sipil Samarinda"
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63834.78916645498!2d117.1103568!3d-0.4948231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2df67f12817f2321%3A0x3039d80b220cc30!2sSamarinda%2C%20Samarinda%20City%2C%20East%20Kalimantan!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" 
+                                    width="100%" 
+                                    height="100%" 
+                                    style="border:0;" 
+                                    allowfullscreen="" 
+                                    loading="lazy" 
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- FOOTER                                                    -->
+    <!-- ========================================================= -->
+    <footer class="bg-[#002244] text-slate-300 border-t border-blue-900 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Col 1: Brand & Blueprint Info -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-amber-500 text-[#003366] flex items-center justify-center font-extrabold">
+                            <i class="fa-solid fa-bridge"></i>
+                        </div>
+                        <span class="text-lg font-extrabold text-white">CivilTech <span class="text-amber-400">Info</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Portal Informasi, Edukasi, dan Portofolio Proyek Rekayasa Sipil yang dikembangkan sesuai rancangan Blueprint Website Format T1.
+                    </p>
+                    <div class="pt-2 text-xs font-mono text-amber-300">
+                        Ahmad Danil Khoirul Anam<br>
+                        NIM: 2511102443050 | Teknik Sipil
+                    </div>
+                </div>
+
+                <!-- Col 2: Sitemap Navigation -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Sitemap Website</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigateTo('home')" class="hover:text-amber-400 transition-colors cursor-pointer">01. Home (Beranda)</button></li>
+                        <li><button onclick="navigateTo('profil')" class="hover:text-amber-400 transition-colors cursor-pointer">02. Profil & Rekam Jejak</button></li>
+                        <li><button onclick="navigateTo('portofolio')" class="hover:text-amber-400 transition-colors cursor-pointer">03. Portofolio & Layanan</button></li>
+                        <li><button onclick="navigateTo('artikel')" class="hover:text-amber-400 transition-colors cursor-pointer">04. Artikel & Jurnal Sipil</button></li>
+                        <li><button onclick="navigateTo('kontak')" class="hover:text-amber-400 transition-colors cursor-pointer">05. Kontak & Lokasi</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Kategori Artikel Populer -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Kategori Edukasi</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="filterArticleAndGo('Struktur')" class="hover:text-amber-400 transition-colors cursor-pointer"><i class="fa-solid fa-angle-right text-amber-500 mr-1.5"></i> Analisis Struktur & Beton</button></li>
+                        <li><button onclick="filterArticleAndGo('Geoteknik')" class="hover:text-amber-400 transition-colors cursor-pointer"><i class="fa-solid fa-angle-right text-amber-500 mr-1.5"></i> Geoteknik & Pondasi</button></li>
+                        <li><button onclick="filterArticleAndGo('Tutorial Software')" class="hover:text-amber-400 transition-colors cursor-pointer"><i class="fa-solid fa-angle-right text-amber-500 mr-1.5"></i> Tutorial SAP2000 & AutoCAD</button></li>
+                        <li><button onclick="filterArticleAndGo('Manajemen Konstruksi')" class="hover:text-amber-400 transition-colors cursor-pointer"><i class="fa-solid fa-angle-right text-amber-500 mr-1.5"></i> Manajemen Proyek & K3</button></li>
+                        <li><button onclick="filterArticleAndGo('Transportasi')" class="hover:text-amber-400 transition-colors cursor-pointer"><i class="fa-solid fa-angle-right text-amber-500 mr-1.5"></i> Rekayasa Transportasi</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Quick Actions -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Akses Cepat</h4>
+                    <div class="space-y-2.5">
+                        <button onclick="openCVModal()" class="w-full py-2.5 px-4 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-file-lines text-amber-400"></i> Preview Curriculum Vitae
+                        </button>
+                        <button onclick="openNewPostModal()" class="w-full py-2.5 px-4 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-pen-nib"></i> Tambah Postingan Blog
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-blue-900/80 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
+                <p>&copy; 2026 <strong>CivilTech Info</strong>. Hak Cipta oleh <strong>Ahmad Danil Khoirul Anam</strong> (NIM: 2511102443050 - Teknik Sipil).</p>
+                <p class="font-mono text-[11px] text-slate-500">Blueprint Format T1 • Implemented Web Portal</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- FLOATING WHATSAPP WIDGET                                  -->
+    <!-- ========================================================= -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <!-- Quick Chat Popup -->
+        <div id="wa-popup" class="hidden mb-3 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+            <div class="bg-emerald-600 text-white p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold">AD</div>
+                    <div>
+                        <div class="font-bold text-sm">Ahmad Danil K. Anam</div>
+                        <div class="text-[11px] text-emerald-100 flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-lime-300"></span> Konsultasi Teknik Sipil
+                        </div>
+                    </div>
+                </div>
+                <button onclick="toggleWhatsAppPopup()" class="text-white/80 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 bg-slate-50 space-y-3">
+                <div class="bg-white p-3 rounded-xl rounded-tl-none shadow-sm border border-slate-100 text-xs text-slate-700 leading-relaxed">
+                    Halo! Ada yang ingin didiskusikan terkait materi Teknik Sipil, analisis SAP2000, atau portofolio di CivilTech Info?
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="wa-quick-msg" placeholder="Ketik pesan konsultasi..." class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-emerald-600">
+                    <button onclick="sendWhatsAppDirect()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Button -->
+        <button onclick="toggleWhatsAppPopup()" class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 flex items-center justify-center text-2xl transition-transform hover:scale-105 cursor-pointer" aria-label="Konsultasi WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: SINGLE ARTICLE READER + COMMENTS                 -->
+    <!-- ========================================================= -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-6 animate-fade-in">
+            <!-- Modal Top Bar -->
+            <div class="bg-[#003366] text-white px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+                <span class="text-xs font-mono text-amber-300" id="modal-article-category">KATEGORI</span>
+                <button onclick="closeArticleModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8">
+                <!-- Title & Meta -->
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-4" id="modal-article-title">Judul Artikel</h2>
+                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 pb-5 mb-6 border-b border-slate-200">
+                    <span class="font-semibold text-[#003366]"><i class="fa-solid fa-user-pen mr-1"></i> Ahmad Danil Khoirul Anam (2511102443050)</span>
+                    <span id="modal-article-date"><i class="fa-regular fa-calendar mr-1"></i> Tanggal</span>
+                    <span id="modal-article-readtime"><i class="fa-regular fa-clock mr-1"></i> 5 mnt baca</span>
+                </div>
+
+                <!-- Technical Diagram / Banner in Article -->
+                <div id="modal-article-visual" class="mb-6 rounded-xl overflow-hidden border border-slate-200"></div>
+
+                <!-- Article Body -->
+                <div id="modal-article-content" class="prose max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
+                </div>
+
+                <!-- Tags & Share -->
+                <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-2" id="modal-article-tags"></div>
+                    <button onclick="copyArticleLink()" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-share-nodes"></i> Salin Tautan Artikel
+                    </button>
+                </div>
+
+                <!-- Interactive Comments Section -->
+                <div class="mt-8 pt-6 border-t border-slate-200">
+                    <h3 class="font-extrabold text-slate-900 text-base mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-comments text-amber-500"></i> Diskusi & Komentar (<span id="modal-comment-count">0</span>)
+                    </h3>
+
+                    <form onsubmit="handleAddComment(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 space-y-3">
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <input type="text" id="comment-author" required placeholder="Nama Anda (contoh: Mahasiswa Sipil)" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#003366]">
+                            <input type="text" id="comment-role" placeholder="Instansi / Semester (opsional)" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#003366]">
+                        </div>
+                        <textarea id="comment-text" rows="2" required placeholder="Tulis pertanyaan atau tanggapan teknis Anda..." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#003366]"></textarea>
+                        <button type="submit" class="px-4 py-2 rounded-lg bg-[#003366] hover:bg-[#002244] text-white text-xs font-bold cursor-pointer">
+                            Kirim Komentar
+                        </button>
+                    </form>
+
+                    <div id="modal-comments-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: PORTFOLIO LIGHTBOX / TECHNICAL DETAIL VIEWING    -->
+    <!-- ========================================================= -->
+    <div id="portfolio-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-6 animate-fade-in">
+            <div class="bg-[#003366] text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded bg-amber-500 text-slate-950 font-mono text-xs font-bold" id="pmodal-category">KATEGORI</span>
+                    <span class="text-xs font-mono text-slate-300" id="pmodal-code">PRJ-01</span>
+                </div>
+                <button onclick="closePortfolioModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900" id="pmodal-title">Judul Proyek</h2>
+                    <p class="text-xs font-mono text-slate-500 mt-1">Disusun oleh: Ahmad Danil Khoirul Anam (NIM: 2511102443050) — Teknik Sipil</p>
+                </div>
+
+                <!-- Blueprint / CAD Illustration Box -->
+                <div id="pmodal-blueprint" class="rounded-xl overflow-hidden border-2 border-[#003366]/20 bg-[#002244] p-4"></div>
+
+                <!-- Technical Specifications Table -->
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                        <h4 class="font-bold text-sm text-[#003366] uppercase mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-amber-500"></i> Spesifikasi Material & Standar
+                        </h4>
+                        <ul id="pmodal-specs" class="space-y-2 text-xs text-slate-700"></ul>
+                    </div>
+                    <div class="bg-blue-50/60 rounded-xl p-5 border border-blue-100">
+                        <h4 class="font-bold text-sm text-[#003366] uppercase mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-amber-500"></i> Ringkasan Hasil Kalkulasi
+                        </h4>
+                        <ul id="pmodal-results" class="space-y-2 text-xs text-slate-700"></ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm text-slate-900 mb-2">Deskripsi Metode Analisis</h4>
+                    <p id="pmodal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200 flex flex-wrap justify-between items-center gap-3">
+                    <span class="text-xs font-mono text-slate-500" id="pmodal-tools">Software: SAP2000, AutoCAD</span>
+                    <button onclick="simulateDownloadPDF()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-sm flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-file-arrow-down"></i> Unduh Ringkasan Laporan Teknis (PDF)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3: CURRICULUM VITAE (CV) PREVIEW & PRINT            -->
+    <!-- ========================================================= -->
+    <div id="cv-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden my-6 animate-fade-in">
+            <div class="bg-[#003366] text-white px-6 py-4 flex items-center justify-between no-print">
+                <span class="text-sm font-bold flex items-center gap-2"><i class="fa-solid fa-file-contract text-amber-400"></i> Preview Dokumen Curriculum Vitae</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                    </button>
+                    <button onclick="closeCVModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="cv-printable" class="p-8 space-y-6 text-slate-800">
+                <div class="border-b-2 border-[#003366] pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-[#003366] uppercase tracking-tight">Ahmad Danil Khoirul Anam</h2>
+                        <p class="text-sm font-bold text-amber-600">Mahasiswa Program Studi Teknik Sipil</p>
+                        <p class="text-xs font-mono text-slate-500 mt-1">NIM: 2511102443050 • Samarinda, Kalimantan Timur</p>
+                    </div>
+                    <div class="text-xs font-mono text-slate-600 sm:text-right space-y-1">
+                        <div>Email: ahmad.danil.sipil@civiltech-info.id</div>
+                        <div>Portal: CivilTech Info (Format T1)</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#003366] bg-slate-100 px-3 py-1.5 rounded mb-2">Ringkasan Profesional</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Mahasiswa Teknik Sipil yang berdedikasi dengan kompetensi dalam pemodelan struktur bangunan, gambar teknik (CAD), analisis mekanika tanah, serta manajemen estimasi biaya proyek konstruksi berbasis standar SNI.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#003366] bg-slate-100 px-3 py-1.5 rounded mb-2">Pendidikan</h3>
+                        <div class="text-xs space-y-1">
+                            <div class="font-bold text-slate-900">S1 Teknik Sipil</div>
+                            <div class="font-mono text-slate-500">NIM: 2511102443050 (2025 - Sekarang)</div>
+                            <p class="text-slate-600 pt-1">Mata Kuliah Relevan: Statika, Mekanika Bahan, Struktur Beton, Mekanika Tanah, Rekayasa Jalan Raya.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#003366] bg-slate-100 px-3 py-1.5 rounded mb-2">Keahlian Perangkat Lunak</h3>
+                        <ul class="text-xs text-slate-700 space-y-1 list-disc list-inside">
+                            <li>AutoCAD 2D/3D & AutoCAD Civil 3D</li>
+                            <li>CSI SAP2000 & ETABS</li>
+                            <li>Microsoft Excel (Perhitungan Struktur & RAB)</li>
+                            <li>Microsoft Project (Penjadwalan Kurva-S)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#003366] bg-slate-100 px-3 py-1.5 rounded mb-2">Portofolio Studi & Proyek Akademik</h3>
+                    <ul class="text-xs text-slate-700 space-y-1.5 list-disc list-inside">
+                        <li><strong>Analisis Portal Beton Bertulang 5 Lantai</strong> menggunakan SAP2000 berdasarkan SNI 2847:2019 & SNI 1726:2019.</li>
+                        <li><strong>Perencanaan Geometrik Jalan & Drainase Perkotaan</strong> menggunakan AutoCAD Civil 3D.</li>
+                        <li><strong>Perhitungan Daya Dukung Pondasi Dangkal & Tiang Pancang</strong> berdasarkan data uji SPT & Sondir.</li>
+                        <li><strong>Perancangan Sistem Informasi Portal CivilTech Info</strong> (Dokumen Blueprint Format T1).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 4: ADD NEW BLOG POST (CMS SIMULATION)               -->
+    <!-- ========================================================= -->
+    <div id="new-post-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-6 animate-fade-in">
+            <div class="bg-[#003366] text-white px-6 py-4 flex items-center justify-between">
+                <span class="text-sm font-bold flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-amber-400"></i> Tambah Postingan Artikel Baru</span>
+                <button onclick="closeNewPostModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleCreateNewPost(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Judul Artikel *</label>
+                    <input type="text" id="new-post-title" required placeholder="Contoh: Analisis Lendutan Balok Beton Bertulang..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#003366]">
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kategori *</label>
+                        <select id="new-post-category" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#003366]">
+                            <option value="Struktur">Struktur</option>
+                            <option value="Geoteknik">Geoteknik</option>
+                            <option value="Tutorial Software">Tutorial Software</option>
+                            <option value="Manajemen Konstruksi">Manajemen Konstruksi</option>
+                            <option value="Transportasi">Transportasi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tag (Pisahkan dengan koma)</label>
+                        <input type="text" id="new-post-tags" placeholder="SNI2847, Beton, SAP2000" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#003366]">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ringkasan Singkat *</label>
+                    <input type="text" id="new-post-excerpt" required placeholder="Ringkasan 1-2 kalimat untuk tampilan daftar post..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#003366]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Isi Lengkap Artikel *</label>
+                    <textarea id="new-post-content" rows="5" required placeholder="Tuliskan pembahasan teknis, rumus, atau langkah analisis secara lengkap..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#003366]"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeNewPostModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold shadow cursor-pointer">
+                        <i class="fa-solid fa-paper-plane mr-1"></i> Publikasikan Artikel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used!) -->
+    <div id="toast-notification" class="fixed bottom-5 left-5 z-50 hidden bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm animate-fade-in">
+        <i class="fa-solid fa-circle-info text-amber-400 text-base"></i>
+        <span id="toast-message">Notifikasi sistem</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+    <!-- ========================================================= -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. DATA REPOSITORY (PORTFOLIO & BLOG ARTICLES)
+        // ---------------------------------------------------------
+        const portfolioData = [
+            {
+                id: 'prj-1',
+                code: 'STR-2026-01',
+                title: 'Analisis Struktur Gedung Beton Bertulang 5 Lantai Tahan Gempa',
+                category: 'Analisis Struktur',
+                tools: 'SAP2000 v24, AutoCAD, SNI 2847:2019 & SNI 1726:2019',
+                summary: 'Pemodelan 3D sistem rangka pemikul momen khusus (SRPMK) dengan evaluasi simpangan antar lantai (story drift) dan penulangan balok-kolom.',
+                specs: [
+                    'Mutu Beton (fc\'): 30 MPa (K-350)',
+                    'Mutu Baja Tulangan (fy): 420 MPa (BJTS 420B)',
+                    'Fungsi Bangunan: Gedung Perkuliahan & Laboratorium',
+                    'Kategori Desain Seismik (KDS): D (Analisis Spektrum Respons)'
+                ],
+                results: [
+                    'Simpangan antar lantai maksimum: 14.2 mm (< Izin 25.0 mm)',
+                    'Dimensi Kolom Utama: 500 x 500 mm (Tulangan 12 D19)',
+                    'Dimensi Balok Induk: 300 x 550 mm (Tulangan Tumpuan 5 D16)',
+                    'Partisipasi Massa Ragam: > 92% pada mode ke-6'
+                ],
+                description: 'Studi kasus ini mencakup pemodelan struktur portal 3D menggunakan CSI SAP2000. Beban mati, beban hidup sesuai SNI 1727:2020, serta beban gempa respons spektrum diterapkan untuk memastikan keamanan struktur dan perilaku keruntuhan daktail (Strong Column Weak Beam).',
+                svgType: 'building'
+            },
+            {
+                id: 'prj-2',
+                code: 'CAD-2026-02',
+                title: 'Detail Engineering Design (DED) Jembatan Rangka Baja Warren Truss',
+                category: 'Desain CAD/BIM',
+                tools: 'AutoCAD 2D/3D, SAP2000, SNI 1725:2016',
+                summary: 'Perancangan gambar kerja detail sambungan pelat buhul (gusset plate), gelagar melintang, dan analisis gaya batang jembatan bentang 30 meter.',
+                specs: [
+                    'Bentang Jembatan: 30.0 Meter (Lebar Lantai Kendaraan 7.0 m)',
+                    'Profil Baja Utama: WF 350x350x12x19 (BJ 41 - fy 250 MPa)',
+                    'Alat Sambung: Baut Mutu Tinggi ASTM A325 Dia. 22 mm',
+                    'Standar Pembebanan: SNI 1725:2016 (Beban Lajur "D" & Truk "T")'
+                ],
+                results: [
+                    'Gaya Tarik Batang Bawah Maksimum: +642.5 kN (Rasio Tegangan 0.78)',
+                    'Gaya Tekan Batang Atas Maksimum: -588.0 kN (Aman terhadap tekuk)',
+                    'Lendutan Tengah Bentang: 24.8 mm (< L/800 = 37.5 mm)',
+                    'Output: 12 Lembar Gambar Kerja DED Skala 1:50 & 1:10'
+                ],
+                description: 'Perencanaan geometrik dan detail struktur jembatan rangka baja tipe Warren Truss. Fokus utama meliputi penggambaran detail titik buhul, pelat perletakan elastomer, serta pengecekan kapasitas geser dan tumpu baut pada sambungan.',
+                svgType: 'bridge'
+            },
+            {
+                id: 'prj-3',
+                code: 'GEO-2026-03',
+                title: 'Perencanaan Geometrik Jalan Raya & Drainase Permukaan',
+                category: 'Infrastruktur & Geoteknik',
+                tools: 'AutoCAD Civil 3D, HEC-RAS, Excel Engineering',
+                summary: 'Desain alinyemen horizontal (tikungan SCS), alinyemen vertikal, galian-timbunan (cut & fill), serta dimensi saluran drainase tepi jalan.',
+                specs: [
+                    'Panjang Trase Jalan: 2.4 Kilometer (Kelas Jalan Kolektor)',
+                    'Kecepatan Rencana (Vr): 60 km/jam',
+                    'Perkerasan Lentur: AC-WC 4 cm, AC-BC 6 cm, LPA Kelas A 20 cm',
+                    'Periode Ulang Hujan Desain Drainase: 10 Tahun'
+                ],
+                results: [
+                    'Total Volume Galian (Cut): 14,250 m³ | Timbunan (Fill): 11,800 m³',
+                    'Superelevasi Maksimum Tikungan: 8.0%',
+                    'Dimensi Saluran Drainase Trapesium: b = 0.60 m, h = 0.80 m',
+                    'Kapasitas Debit Saluran: 1.45 m³/detik (> Debit Rencana 1.12 m³/dtk)'
+                ],
+                description: 'Menggunakan AutoCAD Civil 3D untuk mengolah data kontur topografi menjadi koridor jalan lengkap dengan potongan melintang (cross section) tiap STA 25 meter dan perhitungan hidrologi metode Rasional untuk sistem drainase samping.',
+                svgType: 'road'
+            },
+            {
+                id: 'prj-4',
+                code: 'GEO-2026-04',
+                title: 'Analisis Daya Dukung Pondasi Tiang Pancang & Stabilitas Lereng',
+                category: 'Infrastruktur & Geoteknik',
+                tools: 'GeoStudio Slope/W, Excel Geoteknik, Data Sondir (CPT)',
+                summary: 'Evaluasi daya dukung aksial tiang pancang tunggal dan kelompok tiang berdasarkan data pengujian Sondir (CPT) dan N-SPT.',
+                specs: [
+                    'Jenis Pondasi: Tiang Pancang Beton Prategang (Spun Pile D400)',
+                    'Kedalaman Tanah Keras (qc > 150 kg/cm²): 16.0 Meter',
+                    'Metode Perhitungan: Meyerhof & Luciano Decourt',
+                    'Faktor Keamanan (Safety Factor): SF >= 2.5 (Aksial) & SF >= 1.5 (Lereng)'
+                ],
+                results: [
+                    'Daya Dukung Izin Tiang Tunggal (Qall): 78.4 Ton',
+                    'Efisiensi Kelompok Tiang (4 Tiang - Converse-Labarre): 0.84',
+                    'Penurunan Elastis Kelompok Tiang: 11.5 mm (< Izin 25 mm)',
+                    'Faktor Keamanan Lereng Kondisi Jenuh (Bishop): SF = 1.62 (Aman)'
+                ],
+                description: 'Analisis rekayasa pondasi dalam pada lapisan tanah lempung lunak hingga lanau kepasiran. Perhitungan mencakup tahanan ujung (end bearing) dan gesekan selimut (skin friction) serta kontrol terhadap geser pons pada pile cap.',
+                svgType: 'foundation'
+            }
+        ];
+
+        let articlesData = [
+            {
+                id: 'art-1',
+                title: 'Panduan Lengkap Pemodelan Portal Beton 2D dengan SAP2000 untuk Pemula',
+                category: 'Tutorial Software',
+                date: '12 November 2026',
+                readTime: '6 mnt baca',
+                tags: ['SAP2000', 'AnalisisStruktur', 'Portal2D', 'Tutorial'],
+                excerpt: 'Langkah demi langkah mendefinisikan material beton fc\' 25 MPa, penampang balok-kolom, kombinasi pembebanan SNI, hingga membaca diagram momen lentur.',
+                visualType: 'portal',
+                content: `
+                    <p>Perangkat lunak <strong>CSI SAP2000</strong> merupakan salah satu instrumen utama bagi mahasiswa dan insinyur teknik sipil dalam melakukan analisis struktur berbasis Metode Elemen Hingga (Finite Element Method). Pada tutorial ini, kita akan membahas alur kerja standar pemodelan portal 2D.</p>
+                    <h4 class="font-bold text-slate-900 text-lg mt-4">1. Penentuan Sistem Satuan & Grid</h4>
+                    <p>Pastikan satuan kerja di pojok kanan bawah layar diatur ke <strong>kN, m, C</strong> agar konsisten dengan standar SNI. Buat grid sesuai bentang balok (misal X = 0, 5, 10 m) dan tinggi tingkat lantai (Z = 0, 4, 7.5 m).</p>
+                    <h4 class="font-bold text-slate-900 text-lg mt-4">2. Definisi Material Beton (SNI 2847:2019)</h4>
+                    <p>Untuk mutu beton <strong>fc' = 25 MPa</strong> (25.000 kN/m²), modulus elastisitas beton normal dihitung menggunakan rumus standar SNI:</p>
+                    <div class="bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm p-4 rounded-xl my-3">
+                        Ec = 4700 × √fc' = 4700 × √25 = 23.500 MPa (23.500.000 kN/m²)
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-lg mt-4">3. Kombinasi Pembebanan (Load Combinations)</h4>
+                    <p>Masukkan kombinasi beban terfaktor dasar sesuai SNI 1727:2020 yaitu <strong>1.4D</strong> dan <strong>1.2D + 1.6L</strong> sebelum menjalankan perintah <em>Run Analysis (F5)</em> untuk meninjau gaya aksial (P), geser (V2), dan momen lentur (M3).</p>
+                `,
+                comments: [
+                    { author: 'Dimas Pratama', role: 'Mahasiswa Sipil Sem. 3', text: 'Sangat jelas penjelasannya soal konversi satuan Ec ke kN/m² di SAP2000!', time: '2 hari lalu' }
+                ]
+            },
+            {
+                id: 'art-2',
+                title: 'Perhitungan Daya Dukung Pondasi Dangkal Metode Terzaghi pada Tanah Kohesif',
+                category: 'Geoteknik',
+                date: '05 November 2026',
+                readTime: '7 mnt baca',
+                tags: ['Geoteknik', 'Pondasi', 'Terzaghi', 'MekanikaTanah'],
+                excerpt: 'Memahami parameter kohesi (c), sudut geser dalam (φ), faktor daya dukung Nc, Nq, Nγ, serta penerapan angka keamanan (Safety Factor) dalam desain telapak.',
+                visualType: 'foundation',
+                content: `
+                    <p>Pondasi dangkal (<em>shallow foundation</em>) seperti pondasi telapak (footplate) dan pondasi menerus digunakan apabila lapisan tanah keras terletak pada kedalaman relatif dangkal (Df / B ≤ 1).</p>
+                    <h4 class="font-bold text-slate-900 text-lg mt-4">Persamaan Umum Daya Dukung Ultimit Terzaghi</h4>
+                    <p>Untuk pondasi bujur sangkar dengan lebar B dan kedalaman Df, kapasitas dukung ultimit (qu) dirumuskan sebagai berikut:</p>
+                    <div class="bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm p-4 rounded-xl my-3">
+                        qu = 1.3 · c · Nc + q · Nq + 0.4 · γ · B · Nγ
+                    </div>
+                    <p>Dimana <strong>c</strong> adalah kohesi tanah (kN/m²), <strong>q = γ · Df</strong> adalah tekanan overburden efektif di dasar pondasi, dan <strong>Nc, Nq, Nγ</strong> merupakan faktor daya dukung tak berdimensi yang bergantung pada sudut geser dalam (φ).</p>
+                    <h4 class="font-bold text-slate-900 text-lg mt-4">Kapasitas Dukung Izin (Allowable Bearing Capacity)</h4>
+                    <p>Untuk menjamin keamanan terhadap keruntuhan geser tanah, nilai <em>qu</em> harus dibagi dengan Faktor Keamanan (SF) umumnya sebesar <strong>2.5 hingga 3.0</strong> sehingga diperoleh <code>q_izin = qu / SF</code>.</p>
+                `,
+                comments: []
+            },
+            {
+                id: 'art-3',
+                title: 'Standar Penulangan Balok Beton Bertulang Berdasarkan SNI 2847:2019',
+                category: 'Struktur',
+                date: '28 Oktober 2026',
+                readTime: '8 mnt baca',
+                tags: ['SNI2847', 'BetonBertulang', 'Struktur', 'Tulangan'],
+                excerpt: 'Ketentuan rasio tulangan minimum (ρ min), syarat keruntuhan tarik (tension-controlled), spasi tulangan, dan selimut beton untuk lingkungan normal.',
+                visualType: 'beam',
+                content: `
+                    <p>Dalam perencanaan struktur beton bertulang, elemen balok harus dirancang mengalami keruntuhan daktail (<em>under-reinforced</em>), di mana baja tulangan tarik meleleh terlebih dahulu sebelum beton di serat tekan terluar hancur pada regangan εcu = 0.003.</p>
+                    <h4 class="font-bold text-slate-900 text-lg mt-4">1. Rasio Tulangan Minimum (As,min)</h4>
+                    <p>Untuk mencegah keruntuhan getas mendadak saat retak pertama terjadi, SNI 2847:2019 Pasal 9.6.1.2 mensyaratkan luas tulangan tarik minimum tidak boleh kurang dari nilai terbesar antara:</p>
+                    <div class="bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm p-4 rounded-xl my-3">
+                        As,min = (0.25 × √fc' / fy) × bw × d  dan  (1.4 / fy) × bw × d
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-lg mt-4">2. Tebal Selimut Beton Minimum</h4>
+                    <p>Untuk balok interior yang tidak berhubungan langsung dengan cuaca atau tanah, tebal selimut beton bersih minimum menuju sengkang adalah <strong>40 mm</strong>.</p>
+                `,
+                comments: [
+                    { author: 'Siti Rahmawati', role: 'Teknik Sipil', text: 'Ringkasan rumus As,min sangat membantu untuk hafalan ujian struktur beton!', time: '1 minggu lalu' }
+                ]
+            },
+            {
+                id: 'art-4',
+                title: 'Cara Membaca Gambar Kerja Struktur (DED) & Simbol Pembesian di Lapangan',
+                category: 'Tutorial Software',
+                date: '19 Oktober 2026',
+                readTime: '5 mnt baca',
+                tags: ['AutoCAD', 'DED', 'GambarKerja', 'Lapangan'],
+                excerpt: 'Membedakan notasi tulangan polos (Ø) dan ulir (D), kode balok induk (B1), kolom (K1), serta potongan detail sambungan sengkang 135 derajat.',
+                visualType: 'cad',
+                content: `
+                    <p>Kemampuan membaca <em>Detail Engineering Design</em> (DED) merupakan jembatan utama antara perencana di studio dengan pelaksana konstruksi di lapangan.</p>
+                    <ul class="list-disc list-inside space-y-2 my-3">
+                        <li><strong>Notasi Ø10-150:</strong> Menunjukkan tulangan baja polos berdiameter 10 mm dengan jarak spasi antar sengkang sejauh 150 mm (15 cm).</li>
+                        <li><strong>Notasi 4D16:</strong> Menunjukkan 4 batang tulangan baja ulir (deform) berdiameter 16 mm.</li>
+                        <li><strong>Kait Gempa 135°:</strong> Pada daerah rawan gempa, ujung sengkang wajib ditekuk membentuk sudut 135° dengan panjang perpanjangan minimal 6db atau 75 mm agar inti beton terkekang (confined) dengan baik.</li>
+                    </ul>
+                `,
+                comments: []
+            },
+            {
+                id: 'art-5',
+                title: 'Penyusunan Rencana Anggaran Biaya (RAB) & Analisis Harga Satuan Pekerjaan (AHSP)',
+                category: 'Manajemen Konstruksi',
+                date: '10 Oktober 2026',
+                readTime: '6 mnt baca',
+                tags: ['RAB', 'AHSP', 'ManajemenProyek', 'Excel'],
+                excerpt: 'Struktur perhitungan koefisien tenaga kerja, bahan, dan peralatan berdasarkan Permen PUPR untuk menghasilkan estimasi biaya konstruksi yang akurat.',
+                visualType: 'management',
+                content: `
+                    <p>Rencana Anggaran Biaya (RAB) disusun dengan mengalikan volume tiap item pekerjaan (hasil <em>quantity take-off</em> dari gambar kerja) dengan Harga Satuan Pekerjaan (HSP).</p>
+                    <div class="bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm p-4 rounded-xl my-3">
+                        RAB = Σ (Volume Pekerjaan × Harga Satuan Pekerjaan) + PPN
+                    </div>
+                    <p>Dalam penyusunan AHSP, komponen biaya dibagi menjadi tiga kelompok utama yaitu <strong>Upah Tenaga Kerja</strong> (pekerja, tukang, kepala tukang, mandor), <strong>Bahan Material</strong> (semen, pasir, kerikil, besi), serta <strong>Peralatan</strong>, ditambah biaya umum dan keuntungan (overhead & profit) maksimal 10-15%.</p>
+                `,
+                comments: []
+            },
+            {
+                id: 'art-6',
+                title: 'Perencanaan Campuran Aspal Hotmix (AC-WC) dengan Metode Marshall Test',
+                category: 'Transportasi',
+                date: '02 Oktober 2026',
+                readTime: '6 mnt baca',
+                tags: ['Transportasi', 'AspalHotmix', 'MarshallTest', 'Perkerasan'],
+                excerpt: 'Menentukan Kadar Aspal Optimum (KAO) melalui parameter Stabilitas, Kelelehan (Flow), VIM, VMA, dan VFA sesuai Spesifikasi Umum Bina Marga.',
+                visualType: 'road',
+                content: `
+                    <p>Lapis Aus Aspal Beton (<em>Asphalt Concrete - Wearing Course</em> / AC-WC) merupakan lapisan permukaan perkerasan lentur yang langsung menerima beban roda kendaraan dan pengaruh cuaca.</p>
+                    <p>Melalui pengujian <strong>Marshall Test</strong> di laboratorium jalan raya, benda uji dengan variasi kadar aspal (misal 4.5% hingga 6.5%) diuji untuk memperoleh grafik hubungan kadar aspal terhadap:</p>
+                    <ul class="list-disc list-inside space-y-1.5 my-3">
+                        <li><strong>Stabilitas (kg):</strong> Kemampuan campuran menahan deformasi akibat beban lalu lintas (min. 800 kg).</li>
+                        <li><strong>Flow (mm):</strong> Besarnya perubahan bentuk plastis benda uji saat mencapai beban maksimum (2 - 4 mm).</li>
+                        <li><strong>VIM (Void in Mix):</strong> Persentase rongga udara dalam campuran padat (3.0% - 5.0%).</li>
+                    </ul>
+                `,
+                comments: []
+            }
+        ];
+
+        // State Management
+        let currentPage = 'home';
+        let currentPortfolioCat = 'Semua';
+        let currentArticleCat = 'Semua';
+        let currentArticleTag = '';
+        let currentSearchQuery = '';
+        let activeArticleId = null;
+
+        // ---------------------------------------------------------
+        // 2. NAVIGATION & PAGE ROUTING
+        // ---------------------------------------------------------
+        function navigateTo(pageName) {
+            currentPage = pageName;
+            
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+
+            // Show target section
+            const target = document.getElementById(`page-${pageName}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update Desktop Nav styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === pageName) {
+                    btn.className = 'nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-[#003366] text-white cursor-pointer';
+                } else {
+                    btn.className = 'nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-[#003366] hover:bg-slate-100 transition-all cursor-pointer';
+                }
+            });
+
+            // Update Mobile Nav styling
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.dataset.nav === pageName) {
+                    btn.className = 'mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-semibold bg-[#003366] text-white flex items-center gap-3';
+                } else {
+                    btn.className = 'mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-3';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Helper shortcuts from Home cards/Footer
+        function filterPortfolioAndGo(category) {
+            navigateTo('portofolio');
+            filterPortfolio(category);
+        }
+
+        function filterArticleAndGo(category) {
+            navigateTo('artikel');
+            filterArticlesByCategory(category);
+        }
+
+        // ---------------------------------------------------------
+        // 3. TECHNICAL SVG BLUEPRINT GENERATOR
+        // ---------------------------------------------------------
+        function getTechnicalSVG(type, heightClass = "h-44") {
+            const svgs = {
+                building: `
+                    <svg class="w-full ${heightClass} bg-[#002244]" viewBox="0 0 400 180" fill="none">
+                        <defs>
+                            <pattern id="gridB" width="20" height="20" patternUnits="userSpaceOnUse">
+                                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+                        <rect width="400" height="180" fill="url(#gridB)"/>
+                        <line x1="40" y1="155" x2="360" y2="155" stroke="#F59E0B" stroke-width="2.5"/>
+                        <rect x="110" y="30" width="180" height="125" stroke="#38BDF8" stroke-width="2" fill="rgba(56,189,248,0.08)"/>
+                        <line x1="170" y1="30" x2="170" y2="155" stroke="#38BDF8" stroke-width="1.5"/>
+                        <line x1="230" y1="30" x2="230" y2="155" stroke="#38BDF8" stroke-width="1.5"/>
+                        <line x1="110" y1="55" x2="290" y2="55" stroke="#38BDF8" stroke-width="1.5"/>
+                        <line x1="110" y1="80" x2="290" y2="80" stroke="#38BDF8" stroke-width="1.5"/>
+                        <line x1="110" y1="105" x2="290" y2="105" stroke="#38BDF8" stroke-width="1.5"/>
+                        <line x1="110" y1="130" x2="290" y2="130" stroke="#38BDF8" stroke-width="1.5"/>
+                        <path d="M70 55 L105 55 M70 80 L105 80 M70 105 L105 105" stroke="#F59E0B" stroke-width="1.5" marker-end="url(#arrow)"/>
+                        <text x="16" y="22" fill="#94A3B8" font-family="monospace" font-size="10">SAP2000 3D FRAME // SRPMK SNI 1726</text>
+                        <text x="302" y="95" fill="#F59E0B" font-family="monospace" font-size="9">Δmax = 14.2mm</text>
+                    </svg>`,
+                bridge: `
+                    <svg class="w-full ${heightClass} bg-[#002244]" viewBox="0 0 400 180" fill="none">
+                        <rect width="400" height="180" fill="#002244"/>
+                        <line x1="30" y1="130" x2="370" y2="130" stroke="#F59E0B" stroke-width="3"/>
+                        <path d="M50 130 L90 65 L310 65 L350 130" stroke="#38BDF8" stroke-width="2.5"/>
+                        <path d="M50 130 L90 65 L130 130 L170 65 L210 130 L250 65 L290 130 L310 65 L350 130" stroke="#38BDF8" stroke-width="1.8"/>
+                        <polygon points="42,142 58,142 50,130" fill="#F59E0B"/>
+                        <polygon points="342,142 358,142 350,130" fill="#F59E0B"/>
+                        <text x="16" y="22" fill="#94A3B8" font-family="monospace" font-size="10">WARREN TRUSS SPAN 30.0M // BJ-41</text>
+                        <text x="145" y="152" fill="#38BDF8" font-family="monospace" font-size="9">L = 30,000 mm (SNI 1725)</text>
+                    </svg>`,
+                road: `
+                    <svg class="w-full ${heightClass} bg-[#002244]" viewBox="0 0 400 180" fill="none">
+                        <rect width="400" height="180" fill="#002244"/>
+                        <path d="M20 140 Q 140 135, 200 90 T 380 45" stroke="#38BDF8" stroke-width="18" stroke-opacity="0.25"/>
+                        <path d="M20 140 Q 140 135, 200 90 T 380 45" stroke="#F59E0B" stroke-width="2" stroke-dasharray="8 6"/>
+                        <path d="M20 128 Q 140 123, 200 78 T 380 33" stroke="#38BDF8" stroke-width="1.5"/>
+                        <path d="M20 152 Q 140 147, 200 102 T 380 57" stroke="#38BDF8" stroke-width="1.5"/>
+                        <text x="16" y="22" fill="#94A3B8" font-family="monospace" font-size="10">CIVIL 3D ALIGNMENT // STA 0+000 - 2+400</text>
+                        <text x="220" y="145" fill="#F59E0B" font-family="monospace" font-size="9">Vr = 60 km/h | emax = 8%</text>
+                    </svg>`,
+                foundation: `
+                    <svg class="w-full ${heightClass} bg-[#002244]" viewBox="0 0 400 180" fill="none">
+                        <rect width="400" height="180" fill="#002244"/>
+                        <line x1="20" y1="55" x2="380" y2="55" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <rect x="135" y="45" width="130" height="25" fill="#38BDF8" fill-opacity="0.3" stroke="#38BDF8" stroke-width="2"/>
+                        <rect x="185" y="15" width="30" height="30" fill="#F59E0B" fill-opacity="0.4" stroke="#F59E0B" stroke-width="2"/>
+                        <rect x="152" y="70" width="16" height="90" stroke="#38BDF8" stroke-width="1.8" fill="rgba(56,189,248,0.1)"/>
+                        <rect x="232" y="70" width="16" height="90" stroke="#38BDF8" stroke-width="1.8" fill="rgba(56,189,248,0.1)"/>
+                        <text x="16" y="22" fill="#94A3B8" font-family="monospace" font-size="10">SPUN PILE D400 // CPT & N-SPT ANALYSIS</text>
+                        <text x="275" y="120" fill="#F59E0B" font-family="monospace" font-size="9">Qall = 78.4 Ton</text>
+                    </svg>`,
+                portal: `
+                    <svg class="w-full ${heightClass} bg-[#002244]" viewBox="0 0 400 160" fill="none">
+                        <rect width="400" height="160" fill="#002244"/>
+                        <path d="M80 135 V45 H320 V135" stroke="#38BDF8" stroke-width="3"/>
+                        <path d="M80 45 Q 200 115, 320 45" stroke="#F59E0B" stroke-width="2" fill="rgba(245,158,11,0.15)"/>
+                        <text x="16" y="22" fill="#94A3B8" font-family="monospace" font-size="10">BENDING MOMENT DIAGRAM (M3-3)</text>
+                    </svg>`,
+                beam: `
+                    <svg class="w-full ${heightClass} bg-[#002244]" viewBox="0 0 400 160" fill="none">
+                        <rect width="400" height="160" fill="#002244"/>
+                        <rect x="155" y="25" width="90" height="115" stroke="#38BDF8" stroke-width="2.5" fill="rgba(56,189,248,0.1)"/>
+                        <rect x="165" y="35" width="70" height="95" rx="6" stroke="#F59E0B" stroke-width="1.8"/>
+                        <circle cx="172" cy="42" r="4" fill="#F59E0B"/><circle cx="200" cy="42" r="4" fill="#F59E0B"/><circle cx="228" cy="42" r="4" fill="#F59E0B"/>
+                        <circle cx="172" cy="123" r="4" fill="#F59E0B"/><circle cx="228" cy="123" r="4" fill="#F59E0B"/>
+                        <text x="16" y="22" fill="#94A3B8" font-family="monospace" font-size="10">SECTION B1 300x550 // SNI 2847:2019</text>
+                    </svg>`,
+                cad: `
+                    <svg class="w-full ${heightClass} bg-[#002244]" viewBox="0 0 400 160" fill="none">
+                        <rect width="400" height="160" fill="#002244"/>
+                        <line x1="40" y1="80" x2="360" y2="80" stroke="#38BDF8" stroke-width="2"/>
+                        <line x1="120" y1="30" x2="120" y2="130" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 3"/>
+                        <line x1="280" y1="30" x2="280" y2="130" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 3"/>
+                        <text x="16" y="22" fill="#94A3B8" font-family="monospace" font-size="10">DETAIL ENGINEERING DESIGN (DED)</text>
+                    </svg>`,
+                management: `
+                    <svg class="w-full ${heightClass} bg-[#002244]" viewBox="0 0 400 160" fill="none">
+                        <rect width="400" height="160" fill="#002244"/>
+                        <path d="M50 130 C 130 125, 220 50, 350 30" stroke="#F59E0B" stroke-width="3" fill="none"/>
+                        <line x1="50" y1="130" x2="360" y2="130" stroke="#94A3B8" stroke-width="1.5"/>
+                        <line x1="50" y1="25" x2="50" y2="130" stroke="#94A3B8" stroke-width="1.5"/>
+                        <text x="16" y="22" fill="#94A3B8" font-family="monospace" font-size="10">CURVE-S PROGRESS & AHSP COST CONTROL</text>
+                    </svg>`
+            };
+            return svgs[type] || svgs.building;
+        }
+
+        // ---------------------------------------------------------
+        // 4. RENDER PORTFOLIO & LIGHTBOX MODAL
+        // ---------------------------------------------------------
+        function renderPortfolio() {
+            const homeGrid = document.getElementById('home-portfolio-grid');
+            const mainGrid = document.getElementById('portfolio-grid');
+            const countLabel = document.getElementById('portfolio-count-label');
+
+            // Render Top 3 on Home
+            homeGrid.innerHTML = portfolioData.slice(0, 3).map(item => `
+                <div onclick="openPortfolioModal('${item.id}')" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-amber-400 transition-all cursor-pointer group flex flex-col">
+                    <div class="relative overflow-hidden">
+                        ${getTechnicalSVG(item.svgType, 'h-40')}
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#003366]/90 text-amber-300 font-mono text-[11px] font-semibold backdrop-blur-sm">
+                            ${item.category}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="text-[11px] font-mono text-slate-400 mb-1">${item.code}</div>
+                            <h3 class="font-bold text-slate-900 group-hover:text-[#003366] text-base leading-snug mb-2">${item.title}</h3>
+                            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${item.summary}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#003366]">
+                            <span>Detail Blueprint & Hasil</span>
+                            <i class="fa-solid fa-up-right-from-square text-amber-500"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Filter for Main Portfolio Page
+            const filtered = currentPortfolioCat === 'Semua' 
+                ? portfolioData 
+                : portfolioData.filter(p => p.category === currentPortfolioCat);
+
+            countLabel.textContent = `Menampilkan ${filtered.length} proyek`;
+
+            mainGrid.innerHTML = filtered.map(item => `
+                <div onclick="openPortfolioModal('${item.id}')" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-[#003366] transition-all cursor-pointer group flex flex-col">
+                    <div class="relative">
+                        ${getTechnicalSVG(item.svgType, 'h-48')}
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs shadow">
+                                ${item.category}
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-black/60 text-white text-[11px] font-mono backdrop-blur-sm">
+                            <i class="fa-solid fa-expand mr-1 text-amber-400"></i> Klik untuk Lightbox
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center text-xs font-mono text-slate-400 mb-1.5">
+                                <span>${item.code}</span>
+                                <span class="text-[#003366] font-semibold">${item.tools.split(',')[0]}</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-[#003366] mb-2">${item.title}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">${item.summary}</p>
+                            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 text-xs text-slate-700 font-mono">
+                                <strong class="text-[#003366]">Highlight:</strong> ${item.results[0]}
+                            </div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500">Oleh: Ahmad Danil K. Anam</span>
+                            <span class="text-xs font-bold text-amber-600 group-hover:translate-x-1 transition-transform">
+                                Buka Studi Kasus <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterPortfolio(category) {
+            currentPortfolioCat = category;
+            document.querySelectorAll('.pfilter-btn').forEach(btn => {
+                if (btn.dataset.pcat === category) {
+                    btn.className = 'pfilter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#003366] text-white transition-all cursor-pointer';
+                } else {
+                    btn.className = 'pfilter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-[#003366] transition-all cursor-pointer';
+                }
+            });
+            renderPortfolio();
+        }
+
+        function openPortfolioModal(id) {
+            const item = portfolioData.find(p => p.id === id);
+            if (!item) return;
+
+            document.getElementById('pmodal-category').textContent = item.category;
+            document.getElementById('pmodal-code').textContent = item.code;
+            document.getElementById('pmodal-title').textContent = item.title;
+            document.getElementById('pmodal-blueprint').innerHTML = getTechnicalSVG(item.svgType, 'h-56 sm:h-64');
+            document.getElementById('pmodal-desc').textContent = item.description;
+            document.getElementById('pmodal-tools').textContent = `Perangkat Lunak & Standar: ${item.tools}`;
+
+            document.getElementById('pmodal-specs').innerHTML = item.specs.map(s => `
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 mt-0.5"></i><span>${s}</span></li>
+            `).join('');
+
+            document.getElementById('pmodal-results').innerHTML = item.results.map(r => `
+                <li class="flex items-start gap-2"><i class="fa-solid fa-square-poll-vertical text-[#003366] mt-0.5"></i><span class="font-medium">${r}</span></li>
+            `).join('');
+
+            document.getElementById('portfolio-modal').classList.remove('hidden');
+        }
+
+        function closePortfolioModal() {
+            document.getElementById('portfolio-modal').classList.add('hidden');
+        }
+
+        function simulateDownloadPDF() {
+            showToast('Mengunduh Dokumen Laporan Teknis PDF (CivilTech Info)...');
+        }
+
+        // ---------------------------------------------------------
+        // 5. RENDER ARTICLES (BLOG LIST, CATEGORIES, TAGS, SEARCH)
+        // ---------------------------------------------------------
+        function renderArticles() {
+            // Update Home Featured Articles (3 latest)
+            const homeArtGrid = document.getElementById('home-articles-grid');
+            homeArtGrid.innerHTML = articlesData.slice(0, 3).map(art => `
+                <article onclick="openArticleModal('${art.id}')" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg hover:border-[#003366] transition-all cursor-pointer flex flex-col">
+                    ${getTechnicalSVG(art.visualType, 'h-36')}
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] mb-2">
+                                <span class="px-2.5 py-0.5 rounded bg-blue-50 text-[#003366] font-bold">${art.category}</span>
+                                <span class="text-slate-400 font-mono">${art.date}</span>
+                            </div>
+                            <h3 class="font-bold text-slate-900 hover:text-[#003366] text-base leading-snug mb-2">${art.title}</h3>
+                            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${art.excerpt}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-500 font-mono">${art.readTime}</span>
+                            <span class="font-bold text-amber-600">Baca Selengkapnya →</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            // Build Categories & Counts
+            const categories = ['Semua', 'Struktur', 'Geoteknik', 'Tutorial Software', 'Manajemen Konstruksi', 'Transportasi'];
+            const catContainer = document.getElementById('sidebar-categories');
+            catContainer.innerHTML = categories.map(cat => {
+                const count = cat === 'Semua' ? articlesData.length : articlesData.filter(a => a.category === cat).length;
+                const isActive = currentArticleCat === cat;
+                return `
+                    <li>
+                        <button onclick="filterArticlesByCategory('${cat}')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${isActive ? 'bg-[#003366] text-white' : 'text-slate-700 hover:bg-slate-100'}">
+                            <span>${cat}</span>
+                            <span class="px-2 py-0.5 rounded-full font-mono text-[11px] ${isActive ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-slate-200 text-slate-700'}">${count}</span>
+                        </button>
+                    </li>
+                `;
+            }).join('');
+
+            // Build Unique Tags Cloud
+            const tagSet = new Set();
+            articlesData.forEach(a => a.tags.forEach(t => tagSet.add(t)));
+            const tagsContainer = document.getElementById('sidebar-tags');
+            tagsContainer.innerHTML = Array.from(tagSet).map(tag => {
+                const isActive = currentArticleTag === tag;
+                return `
+                    <button onclick="filterArticlesByTag('${tag}')" class="px-2.5 py-1 rounded-lg text-xs font-mono transition-all cursor-pointer ${isActive ? 'bg-amber-500 text-slate-950 font-bold shadow-sm' : 'bg-slate-100 hover:bg-[#003366] hover:text-white text-slate-700'}">
+                        #${tag}
+                    </button>
+                `;
+            }).join('');
+
+            // Filter Articles based on Category, Tag & Search Query
+            let filtered = articlesData.filter(art => {
+                const matchCat = currentArticleCat === 'Semua' || art.category === currentArticleCat;
+                const matchTag = !currentArticleTag || art.tags.includes(currentArticleTag);
+                const q = currentSearchQuery.toLowerCase();
+                const matchSearch = !q || art.title.toLowerCase().includes(q) || art.excerpt.toLowerCase().includes(q) || art.content.toLowerCase().includes(q);
+                return matchCat && matchTag && matchSearch;
+            });
+
+            // Update Active Filter Bar
+            const filterBar = document.getElementById('active-filter-bar');
+            const filterText = document.getElementById('active-filter-text');
+            if (currentArticleCat !== 'Semua' || currentArticleTag || currentSearchQuery) {
+                filterBar.classList.remove('hidden');
+                let desc = [];
+                if (currentArticleCat !== 'Semua') desc.push(`Kategori: ${currentArticleCat}`);
+                if (currentArticleTag) desc.push(`Tag: #${currentArticleTag}`);
+                if (currentSearchQuery) desc.push(`Kata kunci: "${currentSearchQuery}"`);
+                filterText.textContent = desc.join(' | ');
+            } else {
+                filterBar.classList.add('hidden');
+            }
+
+            // Update Count & Stat
+            document.getElementById('article-count-label').textContent = `${filtered.length} Artikel ditemukan`;
+            document.getElementById('stat-articles').textContent = `${articlesData.length}+`;
+
+            // Render Main Post List
+            const listContainer = document.getElementById('articles-list-container');
+            if (filtered.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+                        <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+                        <h3 class="font-bold text-slate-800">Tidak ada artikel yang sesuai filter</h3>
+                        <p class="text-xs text-slate-500 mt-1 mb-4">Coba gunakan kata kunci lain atau reset filter kategori & tag.</p>
+                        <button onclick="resetArticleFilters()" class="px-4 py-2 rounded-lg bg-[#003366] text-white text-xs font-bold cursor-pointer">Tampilkan Semua Artikel</button>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = filtered.map(art => `
+                <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all">
+                    <div class="grid sm:grid-cols-12">
+                        <div class="sm:col-span-4 cursor-pointer" onclick="openArticleModal('${art.id}')">
+                            ${getTechnicalSVG(art.visualType, 'h-full min-h-[170px]')}
+                        </div>
+                        <div class="sm:col-span-8 p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 text-xs mb-2">
+                                    <button onclick="filterArticlesByCategory('${art.category}')" class="px-2.5 py-0.5 rounded bg-blue-50 hover:bg-[#003366] hover:text-white text-[#003366] font-bold transition-colors cursor-pointer">
+                                        ${art.category}
+                                    </button>
+                                    <span class="text-slate-400 font-mono">${art.date}</span>
+                                    <span class="text-slate-300">•</span>
+                                    <span class="text-slate-500 font-mono">${art.readTime}</span>
+                                </div>
+                                <h3 onclick="openArticleModal('${art.id}')" class="text-lg sm:text-xl font-extrabold text-slate-900 hover:text-[#003366] cursor-pointer leading-snug mb-2">
+                                    ${art.title}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                                    ${art.excerpt}
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${art.tags.map(t => `
+                                        <button onclick="filterArticlesByTag('${t}')" class="text-[11px] font-mono text-slate-500 hover:text-amber-600 cursor-pointer">#${t}</button>
+                                    `).join('')}
+                                </div>
+                                <button onclick="openArticleModal('${art.id}')" class="text-xs font-bold text-[#003366] hover:text-amber-600 flex items-center gap-1 cursor-pointer">
+                                    Baca Artikel <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterArticlesByCategory(cat) {
+            currentArticleCat = cat;
+            renderArticles();
+        }
+
+        function filterArticlesByTag(tag) {
+            currentArticleTag = (currentArticleTag === tag) ? '' : tag;
+            renderArticles();
+        }
+
+        function handleArticleSearch() {
+            currentSearchQuery = document.getElementById('article-search-input').value;
+            renderArticles();
+        }
+
+        function resetArticleFilters() {
+            currentArticleCat = 'Semua';
+            currentArticleTag = '';
+            currentSearchQuery = '';
+            document.getElementById('article-search-input').value = '';
+            renderArticles();
+        }
+
+        // Single Article Modal Logic
+        function openArticleModal(id) {
+            const art = articlesData.find(a => a.id === id);
+            if (!art) return;
+            activeArticleId = id;
+
+            document.getElementById('modal-article-category').textContent = art.category.toUpperCase();
+            document.getElementById('modal-article-title').textContent = art.title;
+            document.getElementById('modal-article-date').innerHTML = `<i class="fa-regular fa-calendar mr-1"></i> ${art.date}`;
+            document.getElementById('modal-article-readtime').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> ${art.readTime}`;
+            document.getElementById('modal-article-visual').innerHTML = getTechnicalSVG(art.visualType, 'h-48');
+            document.getElementById('modal-article-content').innerHTML = art.content;
+
+            document.getElementById('modal-article-tags').innerHTML = art.tags.map(t => `
+                <button onclick="closeArticleModal(); navigateTo('artikel'); filterArticlesByTag('${t}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-500 hover:text-slate-950 text-slate-700 font-mono text-xs transition-colors cursor-pointer">
+                    #${t}
+                </button>
+            `).join('');
+
+            renderModalComments(art);
+            document.getElementById('article-modal').classList.remove('hidden');
+        }
+
+        function closeArticleModal() {
+            document.getElementById('article-modal').classList.add('hidden');
+            activeArticleId = null;
+        }
+
+        function renderModalComments(art) {
+            document.getElementById('modal-comment-count').textContent = art.comments.length;
+            const list = document.getElementById('modal-comments-list');
+            if (art.comments.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400 italic">Belum ada komentar. Jadilah yang pertama berdiskusi pada artikel ini.</p>`;
+                return;
+            }
+            list.innerHTML = art.comments.map(c => `
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-bold text-xs text-[#003366]">${c.author} ${c.role ? `<span class="font-normal text-slate-400">(${c.role})</span>` : ''}</span>
+                        <span class="text-[11px] font-mono text-slate-400">${c.time}</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">${c.text}</p>
+                </div>
+            `).join('');
+        }
+
+        function handleAddComment(e) {
+            e.preventDefault();
+            if (!activeArticleId) return;
+            const art = articlesData.find(a => a.id === activeArticleId);
+            const author = document.getElementById('comment-author').value.trim();
+            const role = document.getElementById('comment-role').value.trim();
+            const text = document.getElementById('comment-text').value.trim();
+
+            if (!author || !text) return;
+
+            art.comments.unshift({
+                author,
+                role,
+                text,
+                time: 'Baru saja'
+            });
+
+            document.getElementById('comment-author').value = '';
+            document.getElementById('comment-role').value = '';
+            document.getElementById('comment-text').value = '';
+
+            renderModalComments(art);
+            showToast('Komentar berhasil ditambahkan!');
+        }
+
+        function copyArticleLink() {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Tautan artikel berhasil disalin ke clipboard!');
+        }
+
+        // ---------------------------------------------------------
+        // 6. CREATE NEW POST MODAL (CMS SIMULATION)
+        // ---------------------------------------------------------
+        function openNewPostModal() {
+            document.getElementById('new-post-modal').classList.remove('hidden');
+        }
+
+        function closeNewPostModal() {
+            document.getElementById('new-post-modal').classList.add('hidden');
+        }
+
+        function handleCreateNewPost(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-post-title').value.trim();
+            const category = document.getElementById('new-post-category').value;
+            const rawTags = document.getElementById('new-post-tags').value.trim();
+            const excerpt = document.getElementById('new-post-excerpt').value.trim();
+            const content = document.getElementById('new-post-content').value.trim();
+
+            const tagsArray = rawTags 
+                ? rawTags.split(',').map(t => t.trim().replace(/^#/, '')).filter(Boolean)
+                : ['TeknikSipil', 'CivilTech'];
+
+            const visualMap = {
+                'Struktur': 'beam',
+                'Geoteknik': 'foundation',
+                'Tutorial Software': 'portal',
+                'Manajemen Konstruksi': 'management',
+                'Transportasi': 'road'
+            };
+
+            const newPost = {
+                id: 'art-' + Date.now(),
+                title,
+                category,
+                date: 'Hari ini',
+                readTime: '4 mnt baca',
+                tags: tagsArray,
+                excerpt,
+                visualType: visualMap[category] || 'portal',
+                content: `<p>${content.replace(/\n/g, '</p><p>')}</p>`,
+                comments: []
+            };
+
+            articlesData.unshift(newPost);
+            closeNewPostModal();
+            e.target.reset();
+            
+            navigateTo('artikel');
+            resetArticleFilters();
+            showToast('Postingan baru berhasil dipublikasikan ke daftar artikel!');
+        }
+
+        // ---------------------------------------------------------
+        // 7. CV MODAL, CONTACT FORM & WHATSAPP WIDGET
+        // ---------------------------------------------------------
+        function openCVModal() {
+            document.getElementById('cv-modal').classList.remove('hidden');
+        }
+
+        function closeCVModal() {
+            document.getElementById('cv-modal').classList.add('hidden');
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const subject = document.getElementById('contact-subject').value;
+            const message = document.getElementById('contact-message').value.trim();
+
+            const feedback = document.getElementById('contact-feedback');
+            const detail = document.getElementById('contact-feedback-detail');
+            
+            detail.textContent = `Terima kasih ${name} (${email}). Pesan dengan topik "${subject}" telah dicatat untuk Ahmad Danil Khoirul Anam.`;
+            feedback.classList.remove('hidden');
+            
+            e.target.reset();
+            showToast('Pesan kontak berhasil dikirim!');
+        }
+
+        function toggleWhatsAppPopup() {
+            document.getElementById('wa-popup').classList.toggle('hidden');
+        }
+
+        function sendWhatsAppDirect() {
+            const quickInput = document.getElementById('wa-quick-msg');
+            const customMsg = quickInput && quickInput.value.trim() 
+                ? quickInput.value.trim() 
+                : 'Halo Ahmad Danil Khoirul Anam, saya mengunjungi portal CivilTech Info dan ingin berdiskusi seputar Teknik Sipil.';
+            
+            const waUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(customMsg)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Initialize App on Load
+        window.onload = function() {
+            renderPortfolio();
+            renderArticles();
+        };
+    </script>
+</body>
+</html>
